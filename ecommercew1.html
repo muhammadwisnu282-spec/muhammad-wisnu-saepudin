@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All The Bougie Brands</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #f8fafc;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --muted: #94a3b8;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(180deg, #0b1220 0%, #111827 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      font-size: clamp(2rem, 3vw, 3rem);
+      letter-spacing: -0.05em;
+      animation: brand-glow 3s ease-in-out infinite;
+    }
+
+    @keyframes brand-glow {
+      0%, 100% {
+        text-shadow: 0 0 0px rgba(56, 189, 248, 0.25);
+      }
+      50% {
+        text-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+      }
+    }
+
+    .brand p {
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .pay-highlights {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(148,163,184,0.15);
+      border-radius: 24px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 14px;
+      align-items: center;
+      min-width: 320px;
+    }
+
+    .pay-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pay-item span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .pay-item strong {
+      font-size: 1.05rem;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .section-title h2 {
+      font-size: 1.4rem;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 28px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56,189,248,0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 18px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-content h3 {
+      font-size: 1.1rem;
+    }
+
+    .card-content p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price strong {
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn:active,
+    .btn-clicked {
+      transform: scale(0.97);
+    }
+
+    .cart-panel {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(148,163,184,0.15);
+      border-radius: 24px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .cart-panel h4 {
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+    }
+
+    .cart-items {
+      display: grid;
+      gap: 10px;
+    }
+
+    .cart-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(148,163,184,0.12);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .cart-item-meta button {
+      background: transparent;
+      color: var(--accent);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      font-weight: 700;
+    }
+
+    .empty-cart {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .cart-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .select-warning {
+      display: none;
+      margin-top: 10px;
+      color: #f97316;
+      background: rgba(254, 215, 170, 0.2);
+      border: 1px solid rgba(251, 146, 60, 0.3);
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+    }
+
+    .select-warning.visible {
+      display: block;
+    }
+
+    .cart-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.15);
+      margin-right: 10px;
+      font-size: 1.1rem;
+    }
+
+    .selected-summary {
+      margin-top: 12px;
+    }
+
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .success-overlay.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .success-card {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 28px;
+      padding: 36px 32px;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .success-icon {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 22px;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 197, 94, 0.12);
+      border-radius: 999px;
+      border: 2px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .success-icon span {
+      color: #22c55e;
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .success-card h3 {
+      margin-bottom: 14px;
+      font-size: 1.55rem;
+    }
+
+    .success-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .success-card button {
+      margin-top: 24px;
+      width: 100%;
+      padding: 14px 18px;
+    }
+
+    .payments {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+    }
+
+    .payment-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(148,163,184,0.15);
+      border-radius: 28px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .payment-card h3 {
+      font-size: 1.25rem;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .payment-option {
+      background: rgba(255,255,255,0.06);
+      padding: 16px;
+      border-radius: 20px;
+      text-align: center;
+      transition: background 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .payment-option:hover,
+    .payment-option.active {
+      background: rgba(56,189,248,0.16);
+      border-color: rgba(56,189,248,0.35);
+    }
+
+    .payment-option img {
+      width: 40px;
+      margin-bottom: 10px;
+    }
+
+    .payment-option span {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .checkout-panel {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(148,163,184,0.15);
+      border-radius: 28px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .checkout-panel label {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .checkout-panel input,
+    .checkout-panel select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(148,163,184,0.25);
+      background: rgba(15,23,42,0.9);
+      color: var(--text);
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .image-preview {
+      border: 1px dashed rgba(148,163,184,0.5);
+      border-radius: 20px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(255,255,255,0.02);
+      margin-bottom: 12px;
+    }
+
+    .image-preview img {
+      display: none;
+      max-width: 100%;
+      border-radius: 16px;
+      margin-bottom: 8px;
+    }
+
+    .image-preview span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .checkout-panel button {
+      width: 100%;
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .summary strong {
+      font-size: 1.1rem;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .site-footer {
+      margin-top: 40px;
+      padding: 24px 28px;
+      border-top: 1px solid rgba(148,163,184,0.15);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .site-footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .site-footer a {
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .site-footer a:hover {
+      background: rgba(56,189,248,0.18);
+      color: #ffffff;
+    }
+
+    .site-footer .footer-note {
+      flex: 1 1 100%;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .payments {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .payment-grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>All The Bougie Brands</h1>
+        <p>THE SWOOSH CROWN
+One stop buat kaki sampai kepala. Nike Air Max, AF1, Dunk Low, Running Shoes 100% legit. Topi MLB NY Yankees, LA Dodgers, Chicago Cubs, Boston Red Sox Korea import. Daily fit auto naik level.</p>
+      </div>
+      <div class="pay-highlights">
+        <div class="pay-item">
+          <span>Produk</span>
+          <strong>8 Item</strong>
+        </div>
+        <div class="pay-item">
+          <span>Pembayaran</span>
+          <strong>Bank • QRIS • E-Wallet</strong>
+        </div>
+        <div class="pay-item">
+          <span></span>
+          <strong></strong>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-title">
+        <h2>Produk Pilihan</h2>
+        <p>Klik produk untuk melihat detail dan tambahkan ke keranjang.</p>
+      </div>
+      <div class="grid">
+        <article class="card" data-name="Nike Air Max" data-price="1450000">
+          <img src="images/Nike Air Max.avif" alt="Nike Air Max">
+          <div class="card-content">
+            <h3>Nike Air Max</h3>
+            <p>Sneakers Nike Air Max dengan bantalan responsif untuk kenyamanan sehari-hari.</p>
+            <div class="price">
+              <strong>Rp 1.450.000</strong>
+              <button class="btn" type="button">Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Nike Air Force 1" data-price="1350000">
+          <img src="images/Nike Air Force 1.avif" alt="Nike Air Force 1">
+          <div class="card-content">
+            <h3>Nike Air Force 1</h3>
+            <p>Sepatu Nike Air Force 1 klasik dengan desain ikonik dan kenyamanan maksimal.</p>
+            <div class="price">
+              <strong>Rp 1.350.000</strong>
+              <button class="btn" type="button">Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Nike Running Shoes" data-price="1250000">
+          <img src="images/Nike Running Shoes.avif" alt="Nike Running Shoes">
+          <div class="card-content">
+            <h3>Nike Running Shoes</h3>
+            <p>Sepatu lari Nike ringan dengan desain dinamis dan grip kuat untuk aktivitas.</p>
+            <div class="price">
+              <strong>Rp 1.250.000</strong>
+              <button class="btn" type="button">Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Nike Dunk Low" data-price="1650000">
+          <img src="images/Nike Dunk Low.webp" alt="Nike Dunk Low">
+          <div class="card-content">
+            <h3>Nike Dunk Low</h3>
+            <p>Sepatu Nike Dunk Low bergaya streetwear dengan detail premium yang modis.</p>
+            <div class="price">
+              <strong>Rp 1.650.000</strong>
+              <button class="btn" type="button">Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Topi MLB New York Yankees" data-price="245000">
+          <img src="images/Topi%20MLB%20New%20York%20Yankees.jpg" alt="Topi MLB New York Yankees">
+          <div class="card-content">
+            <h3>Topi MLB New York Yankees</h3>
+            <p>Topi resmi MLB New York Yankees, cocok untuk gaya kasual sehari-hari.</p>
+            <div class="price">
+              <strong>Rp 245.000</strong>
+              <button class="btn" type="button">Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Topi MLB Los Angeles Dodgers" data-price="245000">
+          <img src="images/Topi%20MLB%20Los%20Angeles%20Dodgers.jpg" alt="Topi MLB Los Angeles Dodgers">
+          <div class="card-content">
+            <h3>Topi MLB Los Angeles Dodgers</h3>
+            <p>Topi resmi MLB Los Angeles Dodgers dengan logo bordir khas yang menarik.</p>
+            <div class="price">
+              <strong>Rp 245.000</strong>
+              <button class="btn" type="button">Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Topi MLB Chicago Cubs" data-price="245000">
+          <img src="images/Topi%20MLB%20Chicago%20Cubs.webp" alt="Topi MLB Chicago Cubs">
+          <div class="card-content">
+            <h3>Topi MLB Chicago Cubs</h3>
+            <p>Topi resmi MLB Chicago Cubs, pilihan terbaik untuk penggemar dan tampilan sporty.</p>
+            <div class="price">
+              <strong>Rp 245.000</strong>
+              <button class="btn" type="button">Beli</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Topi MLB Boston Red Sox" data-price="245000">
+          <img src="images/Topi%20MLB%20Boston%20Red%20Sox.webp" alt="Topi MLB Boston Red Sox">
+          <div class="card-content">
+            <h3>Topi MLB Boston Red Sox</h3>
+            <p>Topi resmi MLB Boston Red Sox, nyaman dipakai untuk tampilan kasual yang keren.</p>
+            <div class="price">
+              <strong>Rp 245.000</strong>
+              <button class="btn" type="button">Beli</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="payments">
+      <div class="payment-card">
+        <h3>Metode Pembayaran</h3>
+        <p class="note">Pilih metode pembayaran yang tersedia. Kami mendukung transfer bank, QRIS untuk transfer cepat, dan e-wallet populer.</p>
+        <div class="payment-grid">
+          <div class="payment-option active" data-method="bank">
+            <img src="https://img.icons8.com/fluency/48/000000/bank.png" alt="Bank Transfer">
+            <span>Bank</span>
+          </div>
+          <div class="payment-option" data-method="qris">
+            <img src="https://img.icons8.com/fluency/48/000000/qr-code.png" alt="QRIS">
+            <span>QRIS</span>
+          </div>
+          <div class="payment-option" data-method="ewallet">
+            <img src="https://img.icons8.com/fluency/48/000000/wallet.png" alt="E-Wallet">
+            <span>E-Wallet</span>
+          </div>
+        </div>
+        <div class="note">Petunjuk pembayaran akan muncul setelah memilih metode dan melanjutkan checkout.</div>
+      </div>
+
+      <div class="checkout-panel">
+        <h3>Checkout Cepat</h3>
+        <label for="customer-name">Nama Pembeli</label>
+        <input id="customer-name" type="text" placeholder="Masukkan nama lengkap" required>
+        <label for="payment-method">Metode Pembayaran</label>
+        <select id="payment-method">
+          <option value="bank">Bank Transfer</option>
+          <option value="qris">QRIS</option>
+          <option value="ewallet">E-Wallet</option>
+        </select>
+        <div id="payment-details" class="payment-details">
+          <p>Pilih metode pembayaran untuk melihat detail rekening atau e-wallet.</p>
+        </div>
+        <div class="cart-panel">
+          <h4><span class="cart-icon">🛒</span> Keranjang</h4>
+          <div id="cart-items" class="cart-items">
+            <p class="empty-cart">Keranjang kosong. Tekan tombol Beli untuk menambahkan produk.</p>
+          </div>
+          <div class="cart-note">Pilih item yang ingin di-checkout, sisanya tetap berada di keranjang.</div>
+          <div id="select-warning" class="select-warning">Pilih minimal satu item sebelum checkout.</div>
+        </div>
+        <label for="order-note">Catatan Pesanan (opsional)</label>
+        <input id="order-note" type="text" placeholder="Contoh: kirim jam 10 pagi">
+        <div class="summary">
+          <div>
+            <strong>Total Pesanan</strong>
+            <div class="note">Estimasi untuk produk pilihan Anda</div>
+          </div>
+          <div class="summary-info">
+            <span id="cart-count">0 item</span>
+            <strong id="order-total">Rp 0</strong>
+          </div>
+        </div>
+        <div class="summary selected-summary">
+          <div>
+            <strong>Checkout Pilihan</strong>
+            <div class="note">Hanya item tercentang yang akan diproses.</div>
+          </div>
+          <div class="summary-info">
+            <span id="selected-count">0 item</span>
+            <strong id="selected-total">Rp 0</strong>
+          </div>
+        </div>
+        <button class="btn" type="button" id="checkout-button">Bayar Sekarang</button>
+        <div class="note">Pembayaran aman dengan sistem modern dan dukungan transaksi digital.</div>
+      </div>
+    </section>
+  </div>
+
+  <div id="success-overlay" class="success-overlay">
+    <div class="success-card">
+      <div class="success-icon"><span>✓</span></div>
+      <h3>Pembayaran Berhasil</h3>
+      <p>Selamat, pembayaran Anda berhasil. Terima kasih telah berbelanja di toko kami. Dijamin Anda puas, datang lagi ya.</p>
+      <button class="btn" id="close-success">Tutup</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="https://www.instagram.com/all_the_bougie_brands?igsh=aXAyNXh4MjdhdHNs" target="_blank" rel="noreferrer noopener">
+        <img src="https://img.icons8.com/ios-filled/24/ffffff/instagram-new.png" alt="Instagram" style="width:18px;height:18px;" /> IG: @all_the_bougie_brands
+      </a>
+      <a href="https://wa.me/6283148038815" target="_blank" rel="noreferrer noopener">
+        <img src="https://img.icons8.com/ios-filled/24/ffffff/whatsapp.png" alt="WhatsApp" style="width:18px;height:18px;" /> WA: 0831-4803-8815
+      </a>
+      <a href="tel:+6283148038815">
+        <span>📞</span> +62 831-4803-8815
+      </a>
+    </div>
+    <div class="footer-note">Hubungi kami lewat Instagram, WhatsApp, atau telepon kapan saja.</div>
+  </footer>
+
+  <script>
+    const options = document.querySelectorAll('.payment-option');
+    const select = document.getElementById('payment-method');
+    const paymentDetailsEl = document.getElementById('payment-details');
+    const orderTotalEl = document.getElementById('order-total');
+    const cartCountEl = document.getElementById('cart-count');
+    const selectedCountEl = document.getElementById('selected-count');
+    const selectedTotalEl = document.getElementById('selected-total');
+    const cartItemsEl = document.getElementById('cart-items');
+    const selectWarningEl = document.getElementById('select-warning');
+    const checkoutButton = document.getElementById('checkout-button');
+    const successOverlay = document.getElementById('success-overlay');
+    const closeSuccessButton = document.getElementById('close-success');
+
+    const cart = [];
+
+    function formatRupiah(value) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0,
+      }).format(value);
+    }
+
+    function updateCartSummary() {
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountEl.textContent = `${itemCount} item`;
+      orderTotalEl.textContent = formatRupiah(total);
+    }
+
+    function updatePaymentDetails(method) {
+      if (method === 'bank') {
+        paymentDetailsEl.innerHTML = `
+          <p><strong>Bank Transfer</strong></p>
+          <p>Bank BCA: 123-456-7890 a.n. Wisnu</p>
+          <p>Bank Mandiri: 098-765-4321 a.n. Wisnu</p>
+        `;
+      } else if (method === 'ewallet') {
+        paymentDetailsEl.innerHTML = `
+          <p><strong>E-Wallet</strong></p>
+          <p>Dana / OVO / LinkAja: 0831-4803-8815</p>
+        `;
+      } else if (method === 'qris') {
+        paymentDetailsEl.innerHTML = `
+          <p><strong>QRIS</strong></p>
+          <p>Silakan pindai kode QRIS untuk menyelesaikan pembayaran.</p>
+          <img src="images/qris.jpeg" alt="Kode QRIS" style="max-width:100%;border-radius:16px;margin-top:12px;" />
+        `;
+      }
+    }
+
+    function addToCart(name, price) {
+      const item = cart.find((product) => product.name === name);
+      if (item) {
+        item.quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1, selected: true });
+      }
+      updateCartSummary();
+    }
+
+    function renderCartItems() {
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p class="empty-cart">Keranjang kosong. Tekan tombol Beli untuk menambahkan produk.</p>';
+        return;
+      }
+
+      cartItemsEl.innerHTML = '';
+      cart.forEach((item, index) => {
+        const itemEl = document.createElement('div');
+        itemEl.className = 'cart-item';
+        itemEl.innerHTML = `
+          <label class="cart-item-row">
+            <input type="checkbox" data-index="${index}" ${item.selected ? 'checked' : ''}>
+            <span>${item.name}</span>
+          </label>
+          <div class="cart-item-meta">
+            <span>${item.quantity} x ${formatRupiah(item.price)}</span>
+            <button type="button" class="remove-cart" data-index="${index}">Hapus</button>
+          </div>
+        `;
+        cartItemsEl.appendChild(itemEl);
+      });
+    }
+
+    function updateCartSelection(index, checked) {
+      if (cart[index]) {
+        cart[index].selected = checked;
+        updateCartSummary();
+      }
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartSummary();
+    }
+
+    function updateCartSummary() {
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const selectedTotal = cart.reduce((sum, item) => sum + (item.selected ? item.price * item.quantity : 0), 0);
+      const selectedCount = cart.reduce((sum, item) => sum + (item.selected ? item.quantity : 0), 0);
+
+      cartCountEl.textContent = `${itemCount} item`;
+      orderTotalEl.textContent = formatRupiah(total);
+      selectedCountEl.textContent = `${selectedCount} item`;
+      selectedTotalEl.textContent = formatRupiah(selectedTotal);
+      selectWarningEl.classList.toggle('visible', selectedCount === 0 && cart.length > 0);
+      renderCartItems();
+    }
+
+    const productButtons = document.querySelectorAll('.card button.btn');
+    productButtons.forEach((button) => {
+      button.addEventListener('click', (event) => {
+        button.classList.add('btn-clicked');
+        setTimeout(() => button.classList.remove('btn-clicked'), 120);
+
+        const card = event.target.closest('.card');
+        const name = card.dataset.name;
+        const price = Number(card.dataset.price);
+        if (name && price) {
+          addToCart(name, price);
+        }
+      });
+    });
+
+    cartItemsEl.addEventListener('change', (event) => {
+      if (event.target.matches('input[type="checkbox"]')) {
+        const index = Number(event.target.dataset.index);
+        updateCartSelection(index, event.target.checked);
+      }
+    });
+
+    cartItemsEl.addEventListener('click', (event) => {
+      if (event.target.matches('.remove-cart')) {
+        const index = Number(event.target.dataset.index);
+        removeCartItem(index);
+      }
+    });
+
+    checkoutButton.addEventListener('click', () => {
+      const selectedItems = cart.filter((item) => item.selected);
+      if (selectedItems.length === 0) {
+        alert('Pilih item di keranjang terlebih dahulu untuk checkout.');
+        return;
+      }
+
+      const total = selectedItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const orderLines = selectedItems.map((item) => `${item.quantity} x ${item.name}`).join('\n');
+
+      successOverlay.classList.add('visible');
+      checkoutButton.disabled = true;
+      checkoutButton.textContent = 'Memproses...';
+
+      setTimeout(() => {
+        checkoutButton.disabled = false;
+        checkoutButton.textContent = 'Bayar Sekarang';
+        successOverlay.classList.remove('visible');
+        cart.forEach((item) => {
+          if (item.selected) {
+            item.selected = false;
+          }
+        });
+        updateCartSummary();
+        alert(`Total checkout:\n${orderLines}\n\nTotal: ${formatRupiah(total)}`);
+      }, 1600);
+    });
+
+    closeSuccessButton.addEventListener('click', () => {
+      successOverlay.classList.remove('visible');
+      checkoutButton.disabled = false;
+      checkoutButton.textContent = 'Bayar Sekarang';
+    });
+
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        options.forEach(el => el.classList.remove('active'));
+        option.classList.add('active');
+        select.value = option.dataset.method;
+        updatePaymentDetails(option.dataset.method);
+      });
+    });
+
+    select.addEventListener('change', (event) => {
+      const method = event.target.value;
+      options.forEach(option => {
+        option.classList.toggle('active', option.dataset.method === method);
+      });
+      updatePaymentDetails(method);
+    });
+
+    updateCartSummary();
+    updatePaymentDetails(select.value);
+  </script>
+</body>
+</html>
